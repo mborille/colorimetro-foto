@@ -7,7 +7,8 @@ Autor: Marcelo Borille (Protocolo Borille). Licenca MIT.
 
 Metodo
 ------
-1. Le a foto como sRGB e converte para RGB linear.
+1. Le a foto, aplica o perfil de cor do arquivo (o iPhone grava em Display P3,
+   nao em sRGB) e converte para RGB linear.
 2. Mede o cartao cinza (media aparada) e calcula um ganho por canal que
    leva o cartao a um cinza neutro com luminancia relativa igual a sua
    refletancia nominal (padrao 0,18). Isso corrige balanco de branco e
@@ -31,14 +32,15 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
 import math
 import sys
 from dataclasses import dataclass, field, asdict
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageCms, ImageOps
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 # Limiares de Paravina et al., J Esthet Restor Dent 2015;27 Suppl 1:S1-9
 PERCEPTIBILITY_THRESHOLD = 0.8
@@ -185,6 +187,40 @@ def classify(de: float) -> str:
 
 
 # ----------------------------------------------------------------------------
+# Leitura da foto
+# ----------------------------------------------------------------------------
+def to_srgb(img: Image.Image) -> Image.Image:
+    """Converte para sRGB usando o perfil ICC embutido no arquivo.
+
+    Sem isto, uma foto em Display P3 lida como sRGB erra a cor do dente em
+    cerca de 1,6 (dE00). Sem perfil embutido, a foto e tratada como sRGB.
+    """
+    icc = img.info.get("icc_profile")
+    if not icc:
+        return img.convert("RGB")
+    try:
+        src = ImageCms.ImageCmsProfile(io.BytesIO(icc))
+        out = ImageCms.profileToProfile(
+            img if img.mode == "RGB" else img.convert("RGB"),
+            src,
+            ImageCms.createProfile("sRGB"),
+            renderingIntent=ImageCms.Intent.RELATIVE_COLORIMETRIC,
+            outputMode="RGB",
+        )
+    except ImageCms.PyCMSError:
+        return img.convert("RGB")
+    out.info.pop("icc_profile", None)
+    return out
+
+
+def load_photo(path: str) -> Image.Image:
+    """Abre a foto na orientacao em que ela aparece na tela e em sRGB."""
+    with Image.open(path) as im:
+        im.load()
+        return to_srgb(ImageOps.exif_transpose(im))
+
+
+# ----------------------------------------------------------------------------
 # Medicao
 # ----------------------------------------------------------------------------
 @dataclass
@@ -266,6 +302,7 @@ def measure(
     card_reflectance: float = 0.18,
     trim: float = 0.10,
 ) -> Measurement:
+    img = to_srgb(img)
     card_px = crop(img, card_box)
     tooth_px = crop(img, tooth_box)
 
@@ -389,7 +426,7 @@ def main(argv=None) -> int:
 
     rows = []
     for path in a.foto:
-        img = Image.open(path)
+        img = load_photo(path)
         m = measure(img, a.cartao, a.dente, a.alvo, a.refletancia, a.aparar)
         rows.append(row_for(path, a.caso, a.elemento, m))
         print(f"{path}: L*={m.L:.2f} a*={m.a:.2f} b*={m.b:.2f}", end="")

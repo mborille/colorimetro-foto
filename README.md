@@ -2,6 +2,8 @@
 
 Abrir no navegador: [mborille.github.io/colorimetro-foto/colorimetro-foto.html](https://mborille.github.io/colorimetro-foto/colorimetro-foto.html)
 
+**In English:** [mborille.github.io/colorimetro-foto/en/](https://mborille.github.io/colorimetro-foto/en/). A colorimeter that runs in the browser. Take a photo with an 18% gray card in the frame, mark the card and the tooth (or anything else), and get CIELAB (D65) plus the CIEDE2000 distance to another color, ideally one in the same photo. The photo never leaves your device. The Python module does the same math for batches of photos. MIT license.
+
 Versão arquivada e citável: [DOI 10.6084/m9.figshare.34702197](https://doi.org/10.6084/m9.figshare.34702197)
 
 Estima a cor do dente (CIELAB, D65) a partir de uma foto com cartão cinza 18% na mesma cena e calcula o ΔE00 contra uma cor desejada.
@@ -9,12 +11,13 @@ Estima a cor do dente (CIELAB, D65) a partir de uma foto com cartão cinza 18% n
 ## Arquivos
 
 - `colorimetro-foto.html`: app de um arquivo só. Abra no navegador (computador ou celular). A foto não sai do aparelho.
+- `en/index.html`: o mesmo app em inglês.
 - `colorimetro_foto.py`: mesma matemática em Python (numpy e Pillow), para lote de fotos e estudos.
-- `test_colorimetro_foto.py`: testes com os vetores oficiais do CIEDE2000 (Sharma, Wu e Dalal, 2005) e com foto sintética sob luz colorida.
+- `test_colorimetro_foto.py`: testes com os vetores oficiais do CIEDE2000 (Sharma, Wu e Dalal, 2005) e com fotos sintéticas (luz colorida, Display P3 e foto girada).
 
 ## Método
 
-1. A foto é lida como sRGB e convertida para RGB linear.
+1. A foto é convertida do perfil de cor do arquivo para sRGB (o iPhone grava em Display P3) e daí para RGB linear.
 2. A média aparada do cartão (por padrão 10% de cada ponta de luminância) define um ganho por canal que leva o cartão a um cinza neutro com luminância igual à refletância nominal (0,18). Isso corrige balanço de branco e exposição de uma vez.
 3. O mesmo ganho é aplicado ao dente. Em seguida: XYZ (D65, 2 graus) e CIELAB.
 4. O ΔE00 usa CIEDE2000. Limiares de Paravina et al., J Esthet Restor Dent 2015;27 Suppl 1:S1-9: 0,8 (perceptibilidade) e 1,8 (aceitabilidade), 50:50.
@@ -37,7 +40,12 @@ Licença MIT.
 
 ## Verificação
 
-`python test_colorimetro_foto.py` (com `PYTHONPATH=.`) roda quatro testes: onze vetores de referência do CIEDE2000 (Sharma, Wu e Dalal, 2005), ida e volta CIELAB e sRGB, recuperação de cor em foto sintética sob quatro condições de luz e o alerta de cartão estourado. Na mesma imagem, o app e o módulo Python concordam no L*a*b* até a ordem de 1e-11.
+`python test_colorimetro_foto.py` (com `PYTHONPATH=.`) roda seis testes: onze vetores de referência do CIEDE2000 (Sharma, Wu e Dalal, 2005), ida e volta CIELAB e sRGB, recuperação de cor em foto sintética sob quatro condições de luz, o alerta de cartão estourado, foto em Display P3 e orientação EXIF. Na mesma imagem, o app e o módulo Python concordam no L*a*b* até a ordem de 1e-11.
+
+## Versões
+
+- 0.2.0: o módulo Python passou a respeitar o perfil de cor e a orientação EXIF da foto. Na 0.1.0, uma foto de iPhone em Display P3 era lida como sRGB e a cor do dente saía com erro de cerca de 1,6 (ΔE00). O app no navegador já convertia e não tinha esse erro. App também em inglês.
+- 0.1.0: primeira versão.
 
 ## Como citar
 

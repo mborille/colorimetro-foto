@@ -8,4 +8,4 @@
 - Licença: MIT
 - DOI reservado: 10.6084/m9.figshare.34702197
 - Repositório: https://github.com/mborille/colorimetro-foto
-- Versão: 0.1.0
+- Versão: 0.2.0
