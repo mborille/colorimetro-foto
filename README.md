@@ -8,6 +8,14 @@ Versão arquivada e citável: [DOI 10.6084/m9.figshare.34702197](https://doi.org
 
 Estima a cor do dente (CIELAB, D65) a partir de uma foto com cartão cinza 18% na mesma cena e calcula o ΔE00 contra uma cor desejada.
 
+## Documentação técnica e citação / Technical documentation and citation
+
+- **Página oficial / Official project page:** [Acessar / Open](https://www.lentedecontatodental.poa.br/colorimetro-foto/)
+- **Preprint técnico / Technical preprint (Zenodo):** [DOI 10.5281/zenodo.25636736](https://doi.org/10.5281/zenodo.25636736)
+- **Software arquivado / Archived software (Figshare):** [DOI 10.6084/m9.figshare.34702197](https://doi.org/10.6084/m9.figshare.34702197)
+
+Use o DOI do software para citar o programa e o DOI do preprint para citar seu texto descritivo. O preprint está em acesso aberto (CC BY 4.0), não foi revisado por pares e não demonstra validação clínica.
+
 ## Arquivos
 
 - `colorimetro-foto.html`: app de um arquivo só. Abra no navegador (computador ou celular). A foto não sai do aparelho.
