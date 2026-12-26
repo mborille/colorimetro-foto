@@ -7,6 +7,7 @@ date-released: 2026-12-25
 doi: 10.6084/m9.figshare.34702197
 license: MIT
 repository-code: "https://github.com/mborille/colorimetro-foto"
+url: "https://www.lentedecontatodental.poa.br/colorimetro-foto/"
 authors:
   - family-names: Borille
     given-names: Marcelo Barboza
@@ -49,3 +50,17 @@ references:
     start: 21
     end: 30
     doi: 10.1002/col.20070
+  - type: article
+    status: preprint
+    title: "Colorímetro por Foto: estimating CIELAB coordinates from a reference gray card in dental photographs"
+    authors:
+      - family-names: Borille
+        given-names: Marcelo Barboza
+        orcid: "https://orcid.org/0009-0000-5422-207X"
+    year: 2026
+    doi: 10.5281/zenodo.25636736
+    url: "https://doi.org/10.5281/zenodo.25636736"
+    publisher:
+      name: Zenodo
+    license: CC-BY-4.0
+    notes: "Technical preprint describing this software; not peer reviewed."
