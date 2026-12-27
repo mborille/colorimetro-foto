@@ -1,0 +1,54 @@
+{
+  "@context": "https://w3id.org/codemeta/3.1",
+  "@type": "SoftwareSourceCode",
+  "name": "Colorímetro por Foto: estimativa da cor do dente em CIELAB e ΔE00 a partir de fotografia com cartão cinza",
+  "identifier": "https://doi.org/10.6084/m9.figshare.34702197",
+  "description": "Estima a cor de um dente em CIELAB (D65, observador de 2 graus) a partir de uma fotografia com cartão cinza de refletância conhecida na mesma cena e calcula a diferença para uma cor desejada pelo CIEDE2000. Aplicativo HTML independente e módulo Python equivalente. Estimador por câmera, não substitui o espectrofotômetro.",
+  "codeRepository": "https://github.com/mborille/colorimetro-foto",
+  "url": "https://www.lentedecontatodental.poa.br/colorimetro-foto/",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0000-5422-207X",
+      "givenName": "Marcelo Barboza",
+      "familyName": "Borille"
+    }
+  ],
+  "datePublished": "2026-12-25",
+  "version": "0.2.0",
+  "programmingLanguage": [
+    "JavaScript",
+    "Python"
+  ],
+  "runtimePlatform": "Web browser",
+  "keywords": [
+    "odontologia",
+    "cor dental",
+    "colorimetria",
+    "CIELAB",
+    "CIEDE2000",
+    "dental shade matching",
+    "open source software"
+  ],
+  "referencePublication": {
+    "@type": "ScholarlyArticle",
+    "@id": "https://doi.org/10.5281/zenodo.25636736",
+    "identifier": "https://doi.org/10.5281/zenodo.25636736",
+    "name": "Colorímetro por Foto: estimating CIELAB coordinates from a reference gray card in dental photographs",
+    "url": "https://doi.org/10.5281/zenodo.25636736",
+    "description": "Technical preprint describing this software; not peer reviewed.",
+    "author": [
+      {
+        "@type": "Person",
+        "@id": "https://orcid.org/0009-0000-5422-207X",
+        "givenName": "Marcelo Barboza",
+        "familyName": "Borille"
+      }
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "relatedLink": [
+    "https://www.lentedecontatodental.poa.br/colorimetro-foto/"
+  ]
+}
